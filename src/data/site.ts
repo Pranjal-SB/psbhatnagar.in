@@ -3,7 +3,9 @@ export interface Project {
   blurb: string;
   slug: string;
   // true → the row opens /projects/<slug> (an MDX write-up); otherwise it
-  // links straight out to live, else repo
+  // links straight out to live, else repo. Write-ups are parked in
+  // src/app/_projects (private folder, not routed): rename it back to
+  // `projects` before setting this again.
   caseStudy?: boolean;
   links: { live?: string; repo?: string };
 }
@@ -60,14 +62,12 @@ export const siteData: SiteData = {
       name: 'examdb',
       blurb: 'every competitive exam date, kept fresh by scrapers',
       slug: 'examdb',
-      caseStudy: true,
       links: { live: 'https://examdb.org' },
     },
     {
       name: 'outn',
       blurb: 'machine learning that names the Pokémon in a picture',
       slug: 'outn',
-      caseStudy: true,
       links: { repo: 'https://github.com/Pranjal-SB/outn' },
     },
     {
